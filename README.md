@@ -7,6 +7,15 @@ halo animé et marque à orbites.
 > L’application mobile **n’a aucune fonction d’IA**. Elle ne montre ni analyse, ni score de modèle, ni Grad-CAM, ni assistant.
 > La seule « priorité » affichée est la règle SpO₂ documentée du site (≤ 90 % élevée, ≤ 94 % modérée).
 
+## Dépôts du projet
+
+| | |
+|---|---|
+| Mobile (ce dépôt) | https://github.com/jemliamine10/Aeris_ProjetFed_Mobile |
+| Backend Spring | https://github.com/ChedyKorbi/Aeris_ProjetFed_Backend (branche `feat/cxr-integration`) |
+| Frontend web | https://github.com/ChedyKorbi/Aeris_ProjetFed_Frontend (branche `feat/cxr-integration`) |
+| Vision (radio thoracique) | https://github.com/jemliamine10/Aeris_ProjetFed_AI_Vision |
+
 ## Démarrer
 
 ```bash
