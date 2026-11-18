@@ -16,7 +16,17 @@ export const PHONE = { w: 393, h: 852, radius: 56, insetTop: 54, insetBottom: 30
 
 export function PhoneFrame({ children }: { children: ReactNode }) {
   const { width, height } = useWindowDimensions();
-  if (Platform.OS !== "web" || width < 520) return <>{children}</>;
+  if (Platform.OS !== "web") return <>{children}</>;
+  if (width < 520) {
+    // Phone-sized browser window. With ?showcase=1 (screen recordings for the demo video),
+    // apply real iPhone safe-area insets so the layout matches a device.
+    if (!isShowcase()) return <>{children}</>;
+    return (
+      <SafeAreaInsetsContext.Provider value={{ top: PHONE.insetTop, bottom: PHONE.insetBottom, left: 0, right: 0 }}>
+        <View style={{ flex: 1 }}>{children}</View>
+      </SafeAreaInsetsContext.Provider>
+    );
+  }
   const scale = Math.min(1, (height - 48) / (PHONE.h + 28));
   return (
     <View style={styles.desk}>
@@ -42,6 +52,13 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
       <Txt variant="caption" style={styles.caption}>AERIS mobile · aperçu web dans un cadre de téléphone · iOS & Android via Expo</Txt>
     </View>
   );
+}
+
+function isShowcase(): boolean {
+  try {
+    if (globalThis.location?.search.includes("showcase=1")) globalThis.sessionStorage?.setItem("aeris.showcase", "1");
+    return globalThis.sessionStorage?.getItem("aeris.showcase") === "1";
+  } catch { return false; }
 }
 
 function StatusBarMock() {
