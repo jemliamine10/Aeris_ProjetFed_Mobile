@@ -1,25 +1,70 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "AERIS",
+    "slug": "aeris-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.aeris.mobile",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "AERIS utilise Face ID pour déverrouiller votre session.",
+        "NSCameraUsageDescription": "AERIS utilise l’appareil photo pour joindre un document au dossier.",
+        "NSPhotoLibraryUsageDescription": "AERIS accède à vos photos pour joindre un document au dossier."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0D2A2E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "ai.aeris.mobile",
+      "permissions": [
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT",
+        "CAMERA"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "AERIS utilise Face ID pour déverrouiller votre session."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "AERIS utilise l’appareil photo pour joindre un document au dossier.",
+          "photosPermission": "AERIS accède à vos photos pour joindre un document au dossier."
+        }
+      ],
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#041214",
+          "image": "./assets/icon.png",
+          "imageWidth": 120
+        }
+      ],
+      "expo-sharing",
+      "expo-image",
+      "expo-status-bar"
+    ],
+    "scheme": "aeris",
+    "backgroundColor": "#041214"
   }
 }
